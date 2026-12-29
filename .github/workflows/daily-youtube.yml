@@ -1,0 +1,50 @@
+name: Daily YouTube Shorts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * *"
+    - cron: "23 5 * * *"
+    - cron: "23 7 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-youtube
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libfribidi0
+      - run: pip install -r requirements.txt
+      - name: Generate and schedule
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python youtube.py
+      - name: Save memory
+        if: always()
+        run: |
+          git config user.name "Content Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add memory/ || true
+          git diff --cached --quiet || git commit -m "Update YouTube memory"
+          git pull --rebase && git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: youtube-media
+          path: output/
+          retention-days: 7
