@@ -58,7 +58,14 @@
           }
         ]
       },
-      "items": {}
+      "items": {
+        "reel_1": {
+          "id": "TB_w-NNK4nU"
+        },
+        "reel_2": {
+          "id": "6tiPOefCmBo"
+        }
+      }
     }
   }
 }
