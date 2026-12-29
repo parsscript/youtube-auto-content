@@ -1,4 +1,4 @@
-"""Generate two vertical videos a day and schedule them on YouTube (Shorts) through Buffer."""
+"""Generate two vertical videos a day and schedule them on YouTube (Shorts) with the YouTube Data API."""
 import json
 import os
 import sys
@@ -6,7 +6,8 @@ import time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-import buffer_api
+import requests
+
 import generate as g
 
 SETTINGS = g.CONFIG["youtube"]
@@ -67,30 +68,38 @@ Return ONLY JSON:
     raise RuntimeError(f"Gemini failed: {error}")
 
 
-def youtube_channel():
-    found = []
-    for org in buffer_api.gql("{ account { organizations { id } } }")["account"]["organizations"]:
-        q = "query($o: OrganizationId!){ channels(input:{organizationId:$o}){ id service name } }"
-        found += [(org["id"], ch["id"]) for ch in buffer_api.gql(q, {"o": org["id"]})["channels"]
-                  if ch["service"].lower() == "youtube"]
-    if len(found) != 1:
-        raise RuntimeError(f"Expected exactly 1 YouTube channel in Buffer, found {len(found)}")
-    return found[0]
+def access_token():
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={
+        "client_id": os.environ["YOUTUBE_CLIENT_ID"].strip(),
+        "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"].strip(),
+        "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"].strip(),
+        "grant_type": "refresh_token"})
+    if not r.ok:
+        raise RuntimeError(f"YouTube login failed {r.status_code}: {r.text[:300]}")
+    return r.json()["access_token"]
 
 
-def create_post(channel, video, asset, due):
-    q = """mutation($input: CreatePostInput!){ createPost(input:$input){
-        ... on PostActionSuccess { post { id } } ... on MutationError { message } } }"""
-    result = buffer_api.gql(q, {"input": {
-        "text": video["description"], "channelId": channel, "schedulingType": "automatic",
-        "mode": "customScheduled", "dueAt": due, "assets": [{"video": {"id": asset}}],
-        "metadata": {"youtube": {
-            "title": video["title"], "categoryId": SETTINGS["category_id"], "type": "short",
-            "privacy": "public", "madeForKids": False, "isAiGenerated": True}},
-    }})["createPost"]
-    if not result.get("post"):
-        raise RuntimeError(result.get("message", str(result)))
-    return result["post"]["id"]
+def upload(token, video, path, publish_at):
+    """Upload as private; YouTube makes it public by itself at publish_at."""
+    body = {"snippet": {"title": video["title"], "description": video["description"],
+                        "categoryId": SETTINGS["category_id"]},
+            "status": {"privacyStatus": "private", "publishAt": publish_at,
+                       "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
+            "paidProductPlacementDetails": {"hasPaidProductPlacement": False}}
+    data = path.read_bytes()
+    start = requests.post(
+        "https://www.googleapis.com/upload/youtube/v3/videos", timeout=60,
+        params={"uploadType": "resumable", "part": "snippet,status,paidProductPlacementDetails"},
+        headers={"Authorization": f"Bearer {token}", "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(len(data))}, json=body)
+    if not start.ok:
+        raise RuntimeError(f"Upload start failed {start.status_code}: {start.text[:500]}")
+    # no blind retry: it could publish the same video twice
+    r = requests.put(start.headers["Location"], data=data, timeout=600,
+                     headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"})
+    if not r.ok:
+        raise RuntimeError(f"Upload failed {r.status_code}: {r.text[:500]}")
+    return r.json()["id"]
 
 
 def main():
@@ -101,7 +110,7 @@ def main():
         print("Today's videos are already scheduled.")
         return
     if not g.DRY:
-        org, channel = youtube_channel()
+        token = access_token()  # fail early if the secrets are wrong
 
     if not day:
         previous = [d["topic"] for _, d in sorted(state["days"].items())][-2:]
@@ -126,8 +135,7 @@ def main():
         if slot in day["items"]:
             continue
         try:
-            asset = buffer_api.upload(org, files[slot][0])
-            day["items"][slot] = {"id": create_post(channel, video, asset, g.due_time(today, slot, order))}
+            day["items"][slot] = {"id": upload(token, video, files[slot][0], g.due_time(today, slot, order))}
             g.save(STATE, state)
             print("Scheduled", slot, "at", TIMES[i - 1])
         except Exception as exc:
