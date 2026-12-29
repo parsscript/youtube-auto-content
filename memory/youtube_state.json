@@ -1,0 +1,64 @@
+{
+  "days": {
+    "2026-12-30": {
+      "topic": "آموزش کاربردی هوش مصنوعی",
+      "content": {
+        "reels": [
+          {
+            "title": "فرمول طلایی نوشتن پرامپت حرفه‌ای",
+            "description": "یاد گرفتن نحوه درست پرامپت‌نویسی باعث می‌شود پاسخ‌های دقیق‌تری از چت‌بات‌ها بگیرید. با این چهار مرحله ساده، کیفیت خروجی هوش مصنوعی را چند برابر بهتر کنید. برای آموزش‌های بیشتر همراه ما باشید.\n#هوش_مصنوعی #پرامپت_نویسی #آموزش_AI",
+            "slides": [
+              {
+                "title": "جواب‌های هوش مصنوعی دقیق نیست؟",
+                "body": "احتمالاً درخواستت را اشتباه می‌نویسی! با این ساختار ساده ۴ مرحله‌ای پاسخی دقیق و تمیز بگیر.",
+                "image_prompt": "A sleek modern cybernetic workspace with a glowing holographic interface displaying dynamic light nodes, cinematic volumetric lighting, minimalist desk setup, futuristic high-tech atmosphere, photorealistic 8k render, no text, no letters, no logos."
+              },
+              {
+                "title": "نقش و هدف را مشخص کن",
+                "body": "اول بگو در چه نقشی پاسخ دهد، مثلاً متخصص کدنویسی، سپس هدف و وظیفه اصلی را بنویس.",
+                "image_prompt": "A 3D render of an abstract glowing robotic chess piece on a futuristic glass surface with neon blue and cyan lighting, dark high-tech background, macro lens focus, depth of field, sharp detail, clean composition, no words, no symbols."
+              },
+              {
+                "title": "زمینه و فرمت را تعیین کن",
+                "body": "جزئیات پروژه را مختصر توضیح بده و مشخص کن خروجی چطور باشد، مثلاً کد تمیز یا جدول.",
+                "image_prompt": "Abstract visualization of structured data streams and floating geometric cubes made of translucent glowing glass, orange and violet neon ambient light, depth and soft shadow, ultra-realistic digital art style, no text, no branding."
+              },
+              {
+                "title": "چنل پارس اسکریپت را سابسکرایب کن",
+                "body": "این روش را همین امروز آزمایش کن و برای یادگیری ترفندهای کاربردی، کانال ما را سابسکرایب کن.",
+                "image_prompt": "A modern sleek desk with a glowing red and white ambient backlight, minimalist tech accessories, clean futuristic aesthetic, cinematic studio illumination, highly detailed textures, smooth perspective, no logos, no text, no interface overlays."
+              }
+            ]
+          },
+          {
+            "title": "خلاصه‌سازی متن‌های طولانی با هوش مصنوعی",
+            "description": "اگر زمان خواندن مقاله‌ها یا مستندات طولانی را ندارید، با یک پرامپت کوتاه عصاره آن را بگیرید. این تکنیک کاربردی به شما کمک می‌کند در چند ثانیه به هسته مطلب برسید.\n#هوش_مصنوعی #بهره_وری #اتوماسیون",
+            "slides": [
+              {
+                "title": "غرق در مقالات طولانی شدی؟",
+                "body": "خواندن متن‌های چند صفحه‌ای خسته‌کننده است، اما هوش مصنوعی می‌تواند نکات مهم را در چند ثانیه استخراج کند.",
+                "image_prompt": "A stylized dramatic view of endless translucent stacked digital documents glowing in a dark virtual chamber, moody cinematic lighting, subtle cyan and purple volumetric fog, photorealistic digital rendering, high contrast, clean visual, no words, no letters."
+              },
+              {
+                "title": "تعیین نکات کلیدی و استخراج",
+                "body": "متن را به ابزار هوش مصنوعی بده و بخواه فقط پنج نکته کلیدی را لیست کند.",
+                "image_prompt": "A glowing crystalline prism separating a chaotic light beam into crisp, clean geometric laser rays on a matte dark tech pedestal, cinematic depth of field, sharp focus, 3D render, futuristic concept art, no text, no typography."
+              },
+              {
+                "title": "تبدیل به جدول اقدامات",
+                "body": "سپس درخواست کن نتایج را در جدولی با ستون‌های موضوع، چالش و راه‌حل مرتب کند.",
+                "image_prompt": "An elegant 3D holographic wireframe grid floating above a dark reflective surface, soft golden and emerald ambient light reflections, futuristic productivity concept, minimalist digital design, studio render, no icons, no words, no numbers."
+              },
+              {
+                "title": "به پارس اسکریپت بپیوند",
+                "body": "برای یادگیری سریع ابزارها و اتوماسیون با هوش مصنوعی، همین حالا کانال پارس اسکریپت را سابسکرایب کن!",
+                "image_prompt": "A cozy yet futuristic developer room setup at dusk, soft neon ambient lighting, multiple curved monitors showing colorful abstract waves, realistic warm atmosphere, depth of field, cinematic render, no visible text, no logos."
+              }
+            ]
+          }
+        ]
+      },
+      "items": {}
+    }
+  }
+}
