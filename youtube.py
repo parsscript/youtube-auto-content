@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import buffer_api
 import generate as g
 
 SETTINGS = g.CONFIG["youtube"]
@@ -109,8 +110,15 @@ def main():
     if day and len(day["items"]) >= len(TIMES):
         print("Today's videos are already scheduled.")
         return
-    if not g.DRY:
-        token = access_token()  # fail early if the secrets are wrong
+    # Buffer is preferred: YouTube locks uploads from unaudited API projects as private
+    use_buffer = bool(os.getenv("BUFFER_ACCESS_TOKEN", "").strip())
+    if not g.DRY:  # fail early if the secrets are wrong
+        if use_buffer:
+            org, channel = buffer_api.youtube_channel()
+        else:
+            print("::warning::BUFFER_ACCESS_TOKEN not set: uploading with the YouTube API. "
+                  "If your Google API project is not audited, videos stay private.")
+            token = access_token()
 
     if not day:
         previous = [d["topic"] for _, d in sorted(state["days"].items())][-2:]
@@ -135,7 +143,15 @@ def main():
         if slot in day["items"]:
             continue
         try:
-            day["items"][slot] = {"id": upload(token, video, files[slot][0], g.due_time(today, slot, order))}
+            if use_buffer:
+                asset = buffer_api.upload(org, files[slot][0])
+                post_id = buffer_api.create_youtube_post(
+                    channel, video["title"], video["description"], SETTINGS["category_id"],
+                    asset, g.due_time(today, slot, order))
+                day["items"][slot] = {"id": post_id, "via": "buffer"}
+            else:
+                post_id = upload(token, video, files[slot][0], g.due_time(today, slot, order))
+                day["items"][slot] = {"id": post_id}
             g.save(STATE, state)
             print("Scheduled", slot, "at", TIMES[i - 1])
         except Exception as exc:

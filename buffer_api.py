@@ -43,6 +43,19 @@ def instagram_channel():
     return org_id, ch["id"]
 
 
+def youtube_channel():
+    found = []
+    for org in gql("{ account { organizations { id } } }")["account"]["organizations"]:
+        q = "query($o: OrganizationId!){ channels(input:{organizationId:$o}){ id service name displayName } }"
+        found += [(org["id"], c) for c in gql(q, {"o": org["id"]})["channels"]
+                  if c["service"].lower() == "youtube"]
+    if len(found) != 1:
+        raise RuntimeError(f"Expected exactly 1 YouTube channel in Buffer, found {len(found)}")
+    org_id, ch = found[0]
+    print(f"==> Buffer YouTube channel: {ch.get('displayName') or ch.get('name')}")
+    return org_id, ch["id"]
+
+
 def posts(org, channel, status):
     q = """query($i: PostsInput!){ posts(first: 100, input: $i){ edges { node {
         id FIELDS } } } }"""
@@ -72,12 +85,23 @@ def upload(org, path):
 
 
 def create_post(channel, text, assets, kind, due):
+    return _create(channel, text, assets, due,
+                   {"instagram": {"type": kind, "shouldShareToFeed": kind != "story"}})
+
+
+def create_youtube_post(channel, title, description, category_id, asset_id, due):
+    return _create(channel, description, [{"video": {"id": asset_id}}], due, {"youtube": {
+        "title": title, "categoryId": category_id, "type": "short",
+        "madeForKids": False, "isAiGenerated": True}})
+
+
+def _create(channel, text, assets, due, metadata):
     q = """mutation($input: CreatePostInput!){ createPost(input:$input){
         ... on PostActionSuccess { post { id } } ... on MutationError { message } } }"""
     result = gql(q, {"input": {
         "text": text, "channelId": channel, "schedulingType": "automatic",
         "mode": "customScheduled", "dueAt": due, "assets": assets,
-        "metadata": {"instagram": {"type": kind, "shouldShareToFeed": kind != "story"}},
+        "metadata": metadata,
     }})["createPost"]
     if not result.get("post"):
         raise RuntimeError(result.get("message", str(result)))
