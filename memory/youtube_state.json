@@ -66,6 +66,66 @@
           "id": "6tiPOefCmBo"
         }
       }
+    },
+    "2026-12-31": {
+      "topic": "توضیح ساده مفاهیم و روندهای هوش مصنوعی",
+      "content": {
+        "reels": [
+          {
+            "title": "هوش مصنوعی چطور فکر می‌کند؟ (به زبان ساده)",
+            "description": "در این ویدیو به زبان خیلی ساده بررسی می‌کنیم که مدل‌های هوش مصنوعی چطور کار می‌کنند و الگوریتم‌ها چطور آموزش می‌بینند. یک ترفند عملی برای درک بهتر نحوه پاسخ‌دهی ابزارها را یاد می‌گیرید که همین امروز به کارتان می‌آید. فراموش نکنید کانال ParsScript را سابسکرایب کنید.\n#هوش_مصنوعی #آموزش_AI #پارس_اسکریپت",
+            "slides": [
+              {
+                "title": "هوش مصنوعی واقعاً چطور کار می‌کند؟",
+                "body": "راز پشت ابزارهای مدرن هوش مصنوعی چیست؟",
+                "image_prompt": "An abstract 3D visualization of artificial intelligence neural networks glowing with soft blue and purple light on a dark background, cinematic lighting, high-tech concept, clean and minimalist design, photorealistic, no text."
+              },
+              {
+                "title": "الگوریتم‌ها فقط پیش‌بینی می‌کنند",
+                "body": "هوش مصنوعی فکر نمی‌کند؛ بلکه کلمه بعدی را بر اساس احتمال حدس می‌زند.",
+                "image_prompt": "A close-up shot of glowing digital text streams and probability numbers floating in the air, representing data processing, futuristic technology, dark moody atmosphere, high resolution, no text."
+              },
+              {
+                "title": "نکته عملی امروز",
+                "body": "برای گرفتن نتیجه بهتر، درخواست خود را مثل یک سناریو قدم‌به‌قدم برای هوش مصنوعی بنویسید.",
+                "image_prompt": "A sleek modern workspace with a laptop displaying clean code and AI prompts, soft warm desk lamp, cozy programming environment, flat lay photography, high quality, no text."
+              },
+              {
+                "title": "عضو کانال ParsScript شوید",
+                "body": "برای یادگیری ترفندهای بیشتر، کانال را دنبال کنید.",
+                "image_prompt": "A minimalist graphic design with a glowing subscribe button concept, modern typography placeholder, tech theme, dark blue background, vibrant neon accents, professional lighting, no text."
+              }
+            ]
+          },
+          {
+            "title": "روند جدید اتوماسیون با هوش مصنوعی",
+            "description": "چطور کارهای تکراری روزمره را به هوش مصنوعی بسپاریم و زمان بیشتری ذخیره کنیم؟ در این ویدیو با یک روند ساده اتوماسیون آشنا می‌شوید که بدون نیاز به دانش پیشرفته قابل اجراست. حتماً کانال ParsScript را برای ویدیوهای بعدی سابسکرایب کنید.\n#اتوماسیون #برنامه‌نویسی #پارس_اسکریپت",
+            "slides": [
+              {
+                "title": "خداحافظی با کارهای تکراری",
+                "body": "چطور اتوماسیون هوش مصنوعی زمان شما را چند برابر می‌کند؟",
+                "image_prompt": "A futuristic robot arm interacting with digital workflow nodes and gears on a glowing transparent screen, advanced automation concept, cyberpunk style, dark background, detailed rendering, no text."
+              },
+              {
+                "title": "ابزارهای خودکارسازی ساده",
+                "body": "نیازی به کدنویسی پیچیده نیست؛ ابزارها کارهای سخت را انجام می‌دهند.",
+                "image_prompt": "A conceptual image showing interconnected glowing nodes and flowchart boxes representing data automation, clean minimal tech vector art style, dark background, high contrast, no text."
+              },
+              {
+                "title": "تمرین عملی امروز",
+                "body": "یک کار تکراری روزانه را انتخاب کنید و مراحل انجام آن را روی کاغذ بنویسید.",
+                "image_prompt": "A neat desk with a notebook, a pen, and a laptop showing automated task lists, organized workspace, minimalist aesthetic, warm lighting, top-down view, no text."
+              },
+              {
+                "title": "کانال ParsScript را سابسکرایب کنید",
+                "body": "برای ترفندهای کاربردی اتوماسیون، همراه ما باشید.",
+                "image_prompt": "A stylish digital subscription icon glowing brightly in a dark tech-themed room, modern aesthetic, minimalist design, high contrast, cinematic atmosphere, no text."
+              }
+            ]
+          }
+        ]
+      },
+      "items": {}
     }
   }
 }
