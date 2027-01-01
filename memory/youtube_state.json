@@ -126,6 +126,66 @@
         ]
       },
       "items": {}
+    },
+    "2027-01-01": {
+      "topic": "معرفی ابزارهای مفید هوش مصنوعی",
+      "content": {
+        "reels": [
+          {
+            "title": "جستجوی دقیق‌تر با ابزار پرپلکسیتی",
+            "description": "اگر از گشتن بین ده‌ها تب مختلف خسته شدی، ابزارهای جستجوی هوشمند کار را ساده می‌کنند. با ابزار Perplexity می‌توانی پاسخ مستقیم سوالات فنی خود را همراه با منابع دریافت کنی. این ابزار رایگان را همین امروز امتحان کن. #هوش_مصنوعی #ابزار_هوش_مصنوعی #پارس_اسکریپت",
+            "slides": [
+              {
+                "title": "خسته از جستجوهای طولانی گوگل؟",
+                "body": "ساعت‌ها گشتن بین لینک‌های مختلف برای پیدا کردن یک پاسخ ساده وقت‌گیر است.",
+                "image_prompt": "A frustrated person sitting at a modern desk with multiple glowing holographic screens cluttered with confusing search results, moody cinematic lighting, ultra detailed digital workstation, soft blue and orange ambient glow, photorealistic 8k render, professional atmosphere."
+              },
+              {
+                "title": "راه‌حل: ابزار هوشمند Perplexity",
+                "body": "این ابزار پاسخ سوالات شما را همراه با منابع معتبر یک‌جا جمع‌آوری می‌کند.",
+                "image_prompt": "A clean and glowing futuristic search bar hovering in a sleek minimalist cybernetic library, radiant light beams connecting digital books to a central crystal sphere, high quality 3d digital render, cinematic depth of field, modern aesthetic."
+              },
+              {
+                "title": "چطور استفاده کنیم؟",
+                "body": "سوال یا مشکل کدنویسی خود را بنویسید و توضیح مرحله‌به‌مرحله با لینک دریافت کنید.",
+                "image_prompt": "A close up of hands typing on a sleek backlit keyboard with glowing lines of code and structured step-by-step notes floating smoothly above the screen, high tech creative environment, warm and focused lighting, realistic digital art style."
+              },
+              {
+                "title": "پارس اسکریپت را سابسکرایب کن",
+                "body": "برای ترفندها و ابزارهای کاربردی دیگر هوش مصنوعی، کانال ما را سابسکرایب کن.",
+                "image_prompt": "A stylish futuristic notification bell icon glowing softly in neon cyan and warm light on a sleek glass pedestal, smooth tech studio background with subtle floating particles, volumetric lighting, modern cinematic render, elegant visual aesthetics."
+              }
+            ]
+          },
+          {
+            "title": "ابزار هوش مصنوعی برای کدنویسی سریع‌تر",
+            "description": "برنامه‌نویسی و حل باگ‌ها گاهی ساعت‌ها زمان می‌برد اما ابزارهای کمکی سرعت شما را دوچندان می‌کنند. موتور جستجوی هوشمند فایند پاسخ‌های فنی دقیق و تکه‌کدهای آماده به شما می‌دهد. برای افزایش سرعت یادگیری حتما آن را امتحان کنید. #برنامه‌_نویسی #اتوماسیون #هوش_مصنوعی",
+            "slides": [
+              {
+                "title": "گیر کردن در باگ‌های برنامه‌نویسی؟",
+                "body": "گاهی پیدا کردن علت یک خطای کوچک ساعت‌ها زمان برنامه‌نویس را می‌گیرد.",
+                "image_prompt": "A software developer looking thoughtfully at complex glowing red error messages and broken code structures hovering in a dark room, moody violet backlight, cinematic cyber atmosphere, detailed photorealistic render, focused and modern tech interior."
+              },
+              {
+                "title": "آشنایی با ابزار Phind",
+                "body": "یک موتور جستجوی هوش مصنوعی که برای حل مشکلات برنامه‌نویسی و اسکریپت‌نویسی ساخته شده است.",
+                "image_prompt": "A sleek futuristic robotic assistant calmly presenting an organized glowing circuit diagram of software architecture, bright cyan and white ambient lighting, reflective surfaces, ultra detailed 3d digital render, modern clean technology concept aesthetic."
+              },
+              {
+                "title": "یک تست ساده امروز",
+                "body": "متن ارور را بدون تغییر کپی کنید تا راه‌حل دقیق با نمونه کد دریافت کنید.",
+                "image_prompt": "Clean organized glowing green code snippets floating neatly above a modern laptop keyboard in an aesthetic home office, soft natural morning lighting through a window, photorealistic depth of field, minimalist technology creative setup."
+              },
+              {
+                "title": "کانال ParsScript را دنبال کن",
+                "body": "برای یادگیری ابزارهای جدید و ترفندهای هوش مصنوعی، همین حالا سابسکرایب کن.",
+                "image_prompt": "A modern sleek desk with a glowing play button icon made of frosted glass and soft neon lights, futuristic high-tech workspace background, warm cinematic studio lighting, ultra high quality 3d digital rendering."
+              }
+            ]
+          }
+        ]
+      },
+      "items": {}
     }
   }
 }
