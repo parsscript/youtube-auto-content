@@ -186,6 +186,66 @@
         ]
       },
       "items": {}
+    },
+    "2027-01-02": {
+      "topic": "ایده‌ها و آموزش اتوماسیون کارهای روزمره",
+      "content": {
+        "reels": [
+          {
+            "title": "مرتب‌سازی خودکار پوشه دانلودها با پایتون",
+            "description": "با یک اسکریپت ساده پایتون می‌توانید کاری کنید فایل‌های دانلودی به صورت خودکار بر اساس فرمت پوشه‌بندی شوند. این ترفند ساده در چند ثانیه تمام کارهای تکراری شما را حذف می‌کند. برای آموزش‌های کاربردی بیشتر کانال پارس اسکریپت را سابسکرایب کنید. #اتوماسیون #برنامه‌نویسی #پایتون",
+            "slides": [
+              {
+                "title": "پوشه دانلودهای شلوغ دارید؟",
+                "body": "مرتب کردن دستی فایل‌ها وقت‌گیر است؛ با چند خط کد خودکارش کنید!",
+                "image_prompt": "A messy computer desktop monitor screen covered with scattered glowing colorful file icons and folders, warm cozy room lighting, stylized 3D modern digital illustration, cinematic depth of field, high resolution rendering, cozy workspace atmosphere with soft glowing elements."
+              },
+              {
+                "title": "ابزار جادویی پایتون: ماژول os",
+                "body": "کتابخانه پیش‌فرض os پسوند هر فایل مثل pdf یا jpg را شناسایی می‌کند.",
+                "image_prompt": "A glowing futuristic folder automatically organizing floating digital document icons into neat illuminated stacks, isometric 3D render, smooth gradient colors, dark background with subtle blue and orange neon rim light, polished digital concept art style."
+              },
+              {
+                "title": "منطق ساده اسکریپت",
+                "body": "اسکریپت پوشه‌های جداگانه می‌سازد و فایل‌ها را به پوشه مربوطه انتقال می‌دهد.",
+                "image_prompt": "A sleek robotic arm sorting holographic file folders into transparent glass boxes on a clean modern wooden desk, minimalist tech design, soft volumetric lighting, vibrant cyan and purple accents, high aesthetic digital render."
+              },
+              {
+                "title": "اتوماسیون آسان با پارس اسکریپت",
+                "body": "برای یادگیری اسکریپت‌های کاربردی و کدهای آماده، کانال پارس اسکریپت را سابسکرایب کنید.",
+                "image_prompt": "A clean modern minimalist home office setup with dual monitors showing glowing futuristic workflows, ambient warm neon lighting, cozy indoor plants on a wooden desk, photorealistic cinematic lighting, peaceful productivity atmosphere."
+              }
+            ]
+          },
+          {
+            "title": "اتوماسیون ایمیل‌ها بدون نیاز به کدنویسی",
+            "description": "اگر هر روز زمان زیادی را صرف جابه‌جایی دستی اطلاعات ایمیل‌ها به جدول‌ها می‌کنید، از ابزارهای اتوماسیون نوکد استفاده کنید. با اتصال جیمیل به گوگل‌شیت، ثبت اطلاعات کاملاً خودکار انجام می‌شود. برای ترفندهای کاربردی کانال پارس اسکریپت را سابسکرایب کنید. #اتوماسیون #هوش_مصنوعی #بهره_وری",
+            "slides": [
+              {
+                "title": "ثبت دستی اطلاعات را متوقف کنید!",
+                "body": "خواندن ایمیل و وارد کردن دستی داده‌ها وقت باارزش شما را تلف می‌کند.",
+                "image_prompt": "A stressed professional person sitting in front of a computer monitor overwhelmed by swirling floating digital envelopes and spreadsheets, dramatic moody lighting, modern 3D stylized character render, clean studio aesthetic, cinematic composition."
+              },
+              {
+                "title": "سناریوی خودکارسازی را بشناسید",
+                "body": "منطق ساده است: اگر ایمیل جدید دریافت شد، ردیف جدیدی در اکسل بساز!",
+                "image_prompt": "A dynamic tech flowchart diagram showing a glowing digital envelope smoothly connecting with luminous fiber optic lines to an illuminated spreadsheet grid, dark background, subtle neon blue highlights, clean isometric render style."
+              },
+              {
+                "title": "ابزارهای پیشنهادی بدون کد",
+                "body": "پلتفرم‌های Make یا Zapier این کار را فقط با چند کلیک ساده انجام می‌دهند.",
+                "image_prompt": "Two glowing metallic puzzle pieces snapping together seamlessly in midair, symbolizing automated software integration, surrounded by ambient digital particles, sleek clean 3D technology visualization, vibrant modern colors and reflections."
+              },
+              {
+                "title": "وقت خود را آزاد کنید",
+                "body": "برای دیدن آموزش‌های کاربردی هوش مصنوعی و اتوماسیون، کانال پارس اسکریپت را سابسکرایب کنید.",
+                "image_prompt": "A relaxed individual enjoying a warm cup of coffee at a clean sunlit desk while automated glowing processes run smoothly on a floating glass monitor, bright morning sunlight, modern cozy aesthetic, high detail render."
+              }
+            ]
+          }
+        ]
+      },
+      "items": {}
     }
   }
 }
